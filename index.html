@@ -202,6 +202,16 @@ figcaption{font-size:1rem}
 .guia-busca .res button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:inherit;font-size:1rem;cursor:pointer}
 .guia-busca .res .vazio{opacity:.75;padding:6px 2px}
 .busca-destaque{outline:3px solid #e8b93c!important;outline-offset:3px;border-radius:12px}
+
+/* ===== acesso rápido + avisos (padrão unificado das duas versões) ===== */
+.topblock{background:linear-gradient(180deg,var(--card2),var(--card));border:1px solid var(--line);border-radius:var(--radius);padding:20px;margin:0 0 20px}
+.topblock .quicknav{margin:0}
+.vet-pending{border:2px solid var(--warn);background:rgba(224,162,60,.12);border-radius:14px;padding:14px 16px;margin:18px 0 0}
+.vet-pending strong{color:#f5cf8a}
+.version-box{border:2px solid var(--gold);background:rgba(220,186,122,.09);border-radius:14px;padding:14px 16px;margin:14px 0 0}
+.version-box strong{color:var(--gold2)}
+section.ch,article.situation{scroll-margin-top:150px}
+@media(max-width:640px){.topblock{padding:16px}section.ch,article.situation{scroll-margin-top:215px}}
 </style>
 </head>
 <body>
@@ -221,7 +231,7 @@ figcaption{font-size:1rem}
   </div></div>
   <p class="kicker" style="font-size:1rem">Instrutor Almeida</p>
   <h1>Primeiros Socorros para Pets</h1>
-  <p class="sub"><strong style="color:#fff">Proteger • Agir • Transportar</strong><br>Guia do tutor de cão e gato: o que fazer nos primeiros minutos, até chegar ao veterinário. Com anexo para ajudar cão ou gato de rua/abandonado.</p>
+  <p class="sub"><strong style="color:#fff">Proteger • Agir • Transportar</strong><br>Guia do tutor de cão e gato: o que fazer nos primeiros minutos, até chegar ao veterinário. Com anexo para ajudar cão ou gato de rua/abandonado.<br><strong style="color:#e0a23c">⚠ Revisão veterinária pendente — ainda não revisado por médico-veterinário.</strong></p>
   <button class="btn" id="startBtn" type="button">Iniciar navegação</button>
 </div>
 
@@ -250,11 +260,8 @@ figcaption{font-size:1rem}
   <div class="res" id="guiaBuscaResultados" aria-live="polite"></div>
 </div>
 
-<!-- ============ OPERACIONAL ============ -->
-<div class="panel on" id="panel-op" role="tabpanel">
-  <div class="alert"><strong>Primeiro socorro não substitui o veterinário.</strong> Ele serve para ganhar minutos e chegar com o pet vivo ao atendimento. Em qualquer emergência: ligue para o seu veterinário ou hospital veterinário 24h e vá para lá. Para resgate (animal preso, em altura, em incêndio), ligue <strong>193 — Corpo de Bombeiros</strong>.</div>
-
-  <nav class="quicknav" aria-label="Atalhos da emergência">
+<section class="topblock" aria-label="Acesso rápido e avisos">
+  <nav class="quicknav" aria-label="Acesso rápido">
     <a href="#situacoes">⚠ O que está acontecendo?</a>
     <a href="#rcp-op">🫀 RCP + metrônomo</a>
     <a href="#sangramento-op">🩸 Sangramento + tempo</a>
@@ -263,6 +270,15 @@ figcaption{font-size:1rem}
     <a href="#unidades-inicio" data-goto="unidades">🏥 Emergência PET no RJ — onde ir</a>
     <a href="#audiobook" data-goto="audiobook">🎧 Ouvir / Audiobook</a>
   </nav>
+  <div class="vet-pending" role="note"><strong>⚠ Revisão veterinária pendente:</strong> este guia ainda não passou por revisão de um médico-veterinário. É material educacional e não substitui o veterinário — em emergência, ligue para o seu veterinário ou hospital veterinário 24h e transporte já.</div>
+  <div class="version-box"><strong>✅ Você está na versão completa</strong> — com anexo do animal de rua, emergência PET no RJ e áudio dos capítulos. Existe também a <a href="https://almeidaenfop-source.github.io/guia-pets/">versão resumida</a> (sem anexo, sem unidades do RJ e sem áudio). As duas versões continuam no ar, sem redirecionamento.</div>
+</section>
+
+
+<!-- ============ OPERACIONAL ============ -->
+<div class="panel on" id="panel-op" role="tabpanel">
+  <div class="alert"><strong>Primeiro socorro não substitui o veterinário.</strong> Ele serve para ganhar minutos e chegar com o pet vivo ao atendimento. Em qualquer emergência: ligue para o seu veterinário ou hospital veterinário 24h e vá para lá. Para resgate (animal preso, em altura, em incêndio), ligue <strong>193 — Corpo de Bombeiros</strong>.</div>
+
   <section class="ch">
     <div class="kicker">Comece aqui</div>
     <h2>🚨 Primeiros passos, nesta ordem</h2>
@@ -1095,6 +1111,8 @@ figcaption{font-size:1rem}
 
 <footer>
   <p><strong style="color:var(--gold2)">Primeiros Socorros para Pets</strong> — Proteger • Agir • Transportar.</p>
+  <p class="mut">⚠ <strong>Revisão veterinária pendente:</strong> este guia ainda não passou por revisão de um médico-veterinário. Material educacional — não substitui consulta, diagnóstico ou tratamento veterinário.</p>
+  <p class="mut">Versão completa deste guia. <a href="https://almeidaenfop-source.github.io/guia-pets/">Abrir a versão resumida</a> — as duas continuam no ar, sem redirecionamento.</p>
 </footer>
 
 <script>
