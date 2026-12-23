@@ -192,6 +192,16 @@ figcaption{font-size:1rem}
 .pet-audio button{min-height:52px;border:0;border-radius:12px;padding:12px 20px;font-weight:900;background:linear-gradient(180deg,var(--gold2),var(--gold));color:#231a05}
 .pet-audio audio{flex:1 1 220px;min-height:44px}
 .pet-audio .rate{background:transparent;color:var(--gold2);border:2px solid var(--line)}
+
+/* Auditoria 22/12/2026: busca em destaque apos o titulo */
+.guia-busca{margin:14px auto;max-width:920px;padding:0 14px}
+.guia-busca label{display:block;font-weight:700;margin-bottom:6px}
+.guia-busca input{width:100%;box-sizing:border-box;padding:14px 16px;font-size:1.05rem;border-radius:14px;border:2px solid rgba(255,255,255,.28);background:rgba(255,255,255,.08);color:inherit}
+.guia-busca input::placeholder{color:rgba(255,255,255,.55)}
+.guia-busca .res{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.guia-busca .res button{text-align:left;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.07);color:inherit;font-size:1rem;cursor:pointer}
+.guia-busca .res .vazio{opacity:.75;padding:6px 2px}
+.busca-destaque{outline:3px solid #e8b93c!important;outline-offset:3px;border-radius:12px}
 </style>
 </head>
 <body>
@@ -228,11 +238,18 @@ figcaption{font-size:1rem}
       <button class="tab" role="tab" aria-selected="false" data-tab="anexo" type="button">🐾 Anexo: animal de rua</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="unidades" type="button">🏥 Emergência PET no RJ</button>
       <button class="tab" role="tab" aria-selected="false" data-tab="ref" type="button">📖 Referências</button>
+      <button class="tab" role="tab" aria-selected="false" data-tab="audiobook" type="button">🎧 Ouvir</button>
     </nav>
   </div>
 </header>
 
 <main>
+<div class="guia-busca" role="search">
+  <label for="guiaBusca">🔎 Buscar no guia</label>
+  <input id="guiaBusca" type="search" placeholder="Ex.: engasgo, chocolate, convulsão, sangramento, kit…" autocomplete="off" aria-label="Buscar no guia">
+  <div class="res" id="guiaBuscaResultados" aria-live="polite"></div>
+</div>
+
 <!-- ============ OPERACIONAL ============ -->
 <div class="panel on" id="panel-op" role="tabpanel">
   <div class="alert"><strong>Primeiro socorro não substitui o veterinário.</strong> Ele serve para ganhar minutos e chegar com o pet vivo ao atendimento. Em qualquer emergência: ligue para o seu veterinário ou hospital veterinário 24h e vá para lá. Para resgate (animal preso, em altura, em incêndio), ligue <strong>193 — Corpo de Bombeiros</strong>.</div>
@@ -244,10 +261,11 @@ figcaption{font-size:1rem}
     <a href="#manobras-op">🖐 Desengasgo e calor</a>
     <a href="#anexo-inicio" data-goto="anexo">🐾 Encontrei um animal na rua</a>
     <a href="#unidades-inicio" data-goto="unidades">🏥 Emergência PET no RJ — onde ir</a>
+    <a href="#audiobook" data-goto="audiobook">🎧 Ouvir / Audiobook</a>
   </nav>
   <section class="ch">
     <div class="kicker">Comece aqui</div>
-    <h2>🚨 Primeiros passos, nesta ordem</h2><div class="pet-audio"><button type="button" onclick="petPlay(1)">▶ Ouvir este capítulo</button><audio id="petAudio1" controls preload="none" src="audio/cap01.mp3"></audio><button type="button" class="rate" onclick="petRate(1,this)">Velocidade: 1×</button></div>
+    <h2>🚨 Primeiros passos, nesta ordem</h2>
     <p>Respire. Faça um passo de cada vez, tocando em cada um conforme for fazendo. Não pule o passo 0: tutor machucado não ajuda ninguém.</p>
     <div id="flow">
       <button class="flowstep" type="button"><span class="n">0</span><span><span class="t">O local é seguro?</span><br><span class="d">Trânsito, outro animal, fogo, fio caído? Afaste o perigo ou tire o pet do local com cuidado. Animal com dor pode morder, mesmo o mais manso: aproxime devagar, fale baixo, não abrace e mantenha o rosto longe da boca.</span></span></button>
@@ -263,7 +281,7 @@ figcaption{font-size:1rem}
 
   <section class="ch" id="situacoes">
     <div class="kicker">Decisão rápida</div>
-    <h2>O que está acontecendo?</h2><div class="pet-audio"><button type="button" onclick="petPlay(2)">▶ Ouvir este capítulo</button><audio id="petAudio2" controls preload="none" src="audio/cap02.mp3"></audio><button type="button" class="rate" onclick="petRate(2,this)">Velocidade: 1×</button></div>
+    <h2>O que está acontecendo?</h2>
     <p>Ache a situação parecida com a sua. O <strong>primeiro passo está em vermelho</strong>; depois vêm os passos numerados. Em todas: ligue para o veterinário e vá — mesmo se melhorar.</p>
 
     <article class="situation"><h3>🫀 Não responde e não respira</h3>
@@ -338,7 +356,7 @@ figcaption{font-size:1rem}
 
   <section class="ch" id="rcp-op">
     <div class="kicker">Temporizador + imagens</div>
-    <h2>🫀 Metrônomo de RCP — 30 : 2</h2><div class="pet-audio"><button type="button" onclick="petPlay(3)">▶ Ouvir este capítulo</button><audio id="petAudio3" controls preload="none" src="audio/cap03.mp3"></audio><button type="button" class="rate" onclick="petRate(3,this)">Velocidade: 1×</button></div>
+    <h2>🫀 Metrônomo de RCP — 30 : 2</h2>
     <p>Ritmo de <strong>110 compressões por minuto</strong> (faixa recomendada: 100–120). Aperte no ritmo do sinal. Ao completar 30, o guia pede as <strong>2 ventilações</strong> e recomeça. A cada 2 minutos, troque de pessoa se houver ajuda e confira rápido se voltou a respirar.</p>
     <div class="timerbox">
       <div class="metrodot" id="metroDot">0</div>
@@ -351,11 +369,11 @@ figcaption{font-size:1rem}
     </div>
     <figure>
 <img data-petimg="0" loading="lazy" alt="Infográfico RCP no cão: mãos sobrepostas no ponto mais alto do tórax, seta vermelha indicando onde apoiar, braços retos, 100 a 120 compressões por minuto" loading="lazy">
-<figcaption><strong>RCP no cão — onde apoiar as mãos:</strong> deite o cão de lado no chão firme, mãos sobrepostas bem no ponto da seta vermelha (parte mais larga do peito, atrás da pata da frente), braços retos e ombros sobre as mãos. Aperte 1/3 da largura do peito, deixe voltar por completo, 100–120 por minuto: <strong>30 compressões e 2 sopros</strong>.</figcaption>
+<figcaption><strong>RCP no cão — onde apoiar as mãos:</strong> deite o cão de lado no chão firme, base da palma de uma mão bem no ponto da seta vermelha, a outra mão por cima (dedos entrelaçados ou levantados) (parte mais larga do peito, atrás da pata da frente), braços retos e ombros sobre as mãos. Aperte de 1/3 a 1/2 da largura do peito, deixe voltar por completo, 100–120 por minuto: <strong>30 compressões e 2 sopros</strong>.</figcaption>
 </figure>
     <figure>
 <img data-petimg="1" loading="lazy" alt="Infográfico em dois painéis: RCP no gato e cão pequeno com uma mão envolvendo o peito, e sopro no focinho com a boca selando só o nariz do pet" loading="lazy">
-<figcaption><strong>Gato, cão pequeno e o sopro:</strong> no gato e no cão pequeno, uma mão só envolve o peito atrás da pata da frente (painel de cima). No sopro (painel de baixo), feche a boca do pet com a mão, sele sua boca só no nariz dele e sopre 1 segundo, só até o peito subir um pouco. Em gato e cão pequeno, sopros bem menores. Fez 2 sopros? Volte às compressões na hora.</figcaption>
+<figcaption><strong>Gato, cão pequeno e o sopro:</strong> no gato e no cão pequeno, uma mão só envolve o peito atrás da pata da frente, em pinça — polegar de um lado, dedos do outro — e a outra mão apoia as costas (painel de cima); aperte também de 1/3 a 1/2 da largura do peito. No sopro (painel de baixo), feche a boca do pet com a mão, sele sua boca só no nariz dele e sopre 1 segundo, só até o peito subir um pouco. Em gato e cão pequeno, sopros bem menores. Fez 2 sopros? Volte às compressões na hora.</figcaption>
 </figure>
     <div class="check"><h3>✔ Como saber se está funcionando</h3>
     <ul><li>O peito desce a cada compressão e volta sozinho quando você alivia.</li>
@@ -426,7 +444,7 @@ figcaption{font-size:1rem}
 <div class="panel" id="panel-edu" role="tabpanel">
   <section class="ch">
     <div class="kicker">Por que aprender</div>
-    <h2>Os primeiros minutos salvam</h2><div class="pet-audio"><button type="button" onclick="petPlay(4)">▶ Ouvir este capítulo</button><audio id="petAudio4" controls preload="none" src="audio/cap04.mp3"></audio><button type="button" class="rate" onclick="petRate(4,this)">Velocidade: 1×</button></div>
+    <h2>Os primeiros minutos salvam</h2>
     <p>Emergência não marca hora: engasgo com brinquedo, corte na pata, chocolate roubado da mesa, calor dentro do carro. Entre o acidente e a chegada ao veterinário existe uma janela curta — e é nela que o tutor faz diferença.</p>
     <p>Guarde esta ideia: o primeiro socorro <strong>não substitui o atendimento veterinário</strong>, mas pode salvar a vida do pet até ele chegar. Guarde três verbos:</p>
     <div class="abc">
@@ -473,7 +491,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Avaliação rápida</div>
-    <h2>O ABC da emergência</h2><div class="pet-audio"><button type="button" onclick="petPlay(5)">▶ Ouvir este capítulo</button><audio id="petAudio5" controls preload="none" src="audio/cap05.mp3"></audio><button type="button" class="rate" onclick="petRate(5,this)">Velocidade: 1×</button></div>
+    <h2>O ABC da emergência</h2>
     <p>Em menos de 15 segundos, responda três perguntas. Elas decidem a ordem do socorro:</p>
     <div class="abc">
       <div class="card"><div class="letter">A</div><h3>Via aérea livre?</h3><p class="mut">Boca e garganta sem objeto, vômito ou inchaço fechando a passagem do ar?</p></div>
@@ -520,7 +538,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Via aérea</div>
-    <h2>Engasgo: desobstruir sem empurrar</h2><div class="pet-audio"><button type="button" onclick="petPlay(6)">▶ Ouvir este capítulo</button><audio id="petAudio6" controls preload="none" src="audio/cap06.mp3"></audio><button type="button" class="rate" onclick="petRate(6,this)">Velocidade: 1×</button></div>
+    <h2>Engasgo: desobstruir sem empurrar</h2>
     <p>Sinais: tosse forte, patas na boca, baba, esforço para respirar, gengiva azulando. Tosse e espirro reverso podem imitar engasgo — se ele respira e tosse com força, deixe tossir e observe de perto.</p>
     <ol class="steps">
       <li><strong>Olhe dentro da boca</strong> (com cuidado para não ser mordido). Só retire objeto <strong>visível e solto</strong>, com os dedos em pinça ou pinça comum — sem empurrar para dentro.</li>
@@ -543,7 +561,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Parada cardiorrespiratória</div>
-    <h2>RCP: 30 compressões + 2 ventilações</h2><div class="pet-audio"><button type="button" onclick="petPlay(7)">▶ Ouvir este capítulo</button><audio id="petAudio7" controls preload="none" src="audio/cap07.mp3"></audio><button type="button" class="rate" onclick="petRate(7,this)">Velocidade: 1×</button></div>
+    <h2>RCP: 30 compressões + 2 ventilações</h2>
     <p>Faça RCP somente se o pet <strong>não responde e não respira normalmente</strong>. Peça para alguém ligar para o hospital e preparar o transporte enquanto você comprime.</p>
     <ol class="steps">
       <li>Deite o pet <strong>de lado, em superfície firme</strong> (chão, não cama ou sofá).</li>
@@ -555,11 +573,11 @@ figcaption{font-size:1rem}
     </ol>
     <figure>
 <img data-petimg="0" loading="lazy" alt="Infográfico RCP no cão: mãos sobrepostas no ponto mais alto do tórax, seta vermelha indicando onde apoiar, braços retos, 100 a 120 compressões por minuto" loading="lazy">
-<figcaption><strong>RCP no cão — onde apoiar as mãos:</strong> deite o cão de lado no chão firme, mãos sobrepostas bem no ponto da seta vermelha (parte mais larga do peito, atrás da pata da frente), braços retos e ombros sobre as mãos. Aperte 1/3 da largura do peito, deixe voltar por completo, 100–120 por minuto: <strong>30 compressões e 2 sopros</strong>.</figcaption>
+<figcaption><strong>RCP no cão — onde apoiar as mãos:</strong> deite o cão de lado no chão firme, base da palma de uma mão bem no ponto da seta vermelha, a outra mão por cima (dedos entrelaçados ou levantados) (parte mais larga do peito, atrás da pata da frente), braços retos e ombros sobre as mãos. Aperte de 1/3 a 1/2 da largura do peito, deixe voltar por completo, 100–120 por minuto: <strong>30 compressões e 2 sopros</strong>.</figcaption>
 </figure>
     <figure>
 <img data-petimg="1" loading="lazy" alt="Infográfico em dois painéis: RCP no gato e cão pequeno com uma mão envolvendo o peito, e sopro no focinho com a boca selando só o nariz do pet" loading="lazy">
-<figcaption><strong>Gato, cão pequeno e o sopro:</strong> no gato e no cão pequeno, uma mão só envolve o peito atrás da pata da frente (painel de cima). No sopro (painel de baixo), feche a boca do pet com a mão, sele sua boca só no nariz dele e sopre 1 segundo, só até o peito subir um pouco. Em gato e cão pequeno, sopros bem menores. Fez 2 sopros? Volte às compressões na hora.</figcaption>
+<figcaption><strong>Gato, cão pequeno e o sopro:</strong> no gato e no cão pequeno, uma mão só envolve o peito atrás da pata da frente, em pinça — polegar de um lado, dedos do outro — e a outra mão apoia as costas (painel de cima); aperte também de 1/3 a 1/2 da largura do peito. No sopro (painel de baixo), feche a boca do pet com a mão, sele sua boca só no nariz dele e sopre 1 segundo, só até o peito subir um pouco. Em gato e cão pequeno, sopros bem menores. Fez 2 sopros? Volte às compressões na hora.</figcaption>
 </figure>
     <div class="do-dont">
       <div class="do"><h3>✔ Faça</h3><ul><li>Começar sem demora</li><li>Superfície firme</li><li>Continuar no transporte, com outra pessoa dirigindo</li></ul></div>
@@ -581,7 +599,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Intoxicação</div>
-    <h2>Intoxicação: ligar antes de agir</h2><div class="pet-audio"><button type="button" onclick="petPlay(8)">▶ Ouvir este capítulo</button><audio id="petAudio8" controls preload="none" src="audio/cap08.mp3"></audio><button type="button" class="rate" onclick="petRate(8,this)">Velocidade: 1×</button></div>
+    <h2>Intoxicação: ligar antes de agir</h2>
     <p>Chocolate, uva e uva-passa, xilitol (adoçante de chiclete e pasta de dente), cebola e alho, café, álcool, remédio de gente, veneno de rato, produto de limpeza e, para gatos, lírio (até o pólen e a água do vaso) estão entre os perigos mais comuns.</p>
     <ol class="steps">
       <li><strong>Afaste o produto</strong> e impeça que coma mais. Guarde a embalagem ou fotografe o rótulo.</li>
@@ -605,7 +623,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Calor, queimadura e água</div>
-    <h2>Golpe de calor, queimadura e afogamento</h2><div class="pet-audio"><button type="button" onclick="petPlay(9)">▶ Ouvir este capítulo</button><audio id="petAudio9" controls preload="none" src="audio/cap09.mp3"></audio><button type="button" class="rate" onclick="petRate(9,this)">Velocidade: 1×</button></div>
+    <h2>Golpe de calor, queimadura e afogamento</h2>
     <h3>🥵 Golpe de calor</h3>
     <p>Sinais: respiração muito rápida e ofegante, baba grossa, fraqueza, confusão, vômito, gengiva vermelha ou seca. Carro fechado, exercício no calor e focinho curto aumentam o risco.</p>
     <ol class="steps">
@@ -638,7 +656,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Trauma e convulsão</div>
-    <h2>Convulsão, fratura e atropelamento</h2><div class="pet-audio"><button type="button" onclick="petPlay(10)">▶ Ouvir este capítulo</button><audio id="petAudio10" controls preload="none" src="audio/cap10.mp3"></audio><button type="button" class="rate" onclick="petRate(10,this)">Velocidade: 1×</button></div>
+    <h2>Convulsão, fratura e atropelamento</h2>
     <h3>⚡ Convulsão</h3>
     <ol class="steps">
       <li><strong>Cronometre</strong> e afaste móveis e objetos que possam machucar.</li>
@@ -665,7 +683,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Emergências que não podem esperar</div>
-    <h2>Torção gástrica, obstrução urinária, picadas e alergia</h2><div class="pet-audio"><button type="button" onclick="petPlay(11)">▶ Ouvir este capítulo</button><audio id="petAudio11" controls preload="none" src="audio/cap11.mp3"></audio><button type="button" class="rate" onclick="petRate(11,this)">Velocidade: 1×</button></div>
+    <h2>Torção gástrica, obstrução urinária, picadas e alergia</h2>
     <div class="grid">
       <div class="card"><h3>🎈 Torção gástrica (cão grande)</h3><p>Barriga inchando, inquietação, tentativa de vomitar sem sair nada, baba. <strong>Hospital imediatamente.</strong> Não dê comida, água ou remédio e não tente “furar” a barriga. É cirurgia de emergência; minutos decidem.</p></div>
       <div class="card"><h3>🐱 Obstrução urinária (gato macho)</h3><p>Vai à caixa várias vezes, mia, lambe-se, sai pouca ou nenhuma urina, pode vomitar e ficar prostrado. <strong>Veterinário já</strong> — a bexiga cheia lesa os rins e o coração em horas. Não aperte a barriga.</p></div>
@@ -731,7 +749,7 @@ figcaption{font-size:1rem}
 <div class="panel" id="panel-kit" role="tabpanel">
   <section class="ch">
     <div class="kicker">Monte o seu</div>
-    <h2>🧰 Kit de primeiros socorros do pet</h2><div class="pet-audio"><button type="button" onclick="petPlay(12)">▶ Ouvir este capítulo</button><audio id="petAudio12" controls preload="none" src="audio/cap12.mp3"></audio><button type="button" class="rate" onclick="petRate(12,this)">Velocidade: 1×</button></div>
+    <h2>🧰 Kit de primeiros socorros do pet</h2>
     <p>Toque nos itens conforme for separando. Monte <strong>três versões</strong>: o kit completo de casa, o kit leve de passeio/viagem e o kit do carro. Revise a cada 6 meses e reponha o que vencer ou for usado.</p>
     <figure>
       <svg viewBox="0 0 640 360" role="img" aria-label="Esquema de maleta de primeiros socorros aberta com gaze, atadura, soro, tesoura, luvas e termômetro">
@@ -824,7 +842,7 @@ figcaption{font-size:1rem}
 
   <section class="ch" id="anexo-abordagem">
     <div class="kicker">Anexo • Passo a passo</div>
-    <h2>🐾 Encontrei um cão ou gato na rua. E agora?</h2><div class="pet-audio"><button type="button" onclick="petPlay(13)">▶ Ouvir este capítulo</button><audio id="petAudio13" controls preload="none" src="audio/cap13.mp3"></audio><button type="button" class="rate" onclick="petRate(13,this)">Velocidade: 1×</button></div>
+    <h2>🐾 Encontrei um cão ou gato na rua. E agora?</h2>
     <p>Faça nesta ordem, tocando em cada passo conforme for fazendo. <strong>Sem pressa:</strong> abordagem boa leva minutos, às vezes mais de uma visita ao local. Correr atrás quase sempre piora — o animal foge para o trânsito ou se machuca mais.</p>
     <div>
       <button class="flowstep" type="button"><span class="n">0</span><span><span class="t">Pare longe e olhe o entorno</span><br><span class="d">Trânsito, outros cães, gente em volta, fio caído, vala? Não entre em pista movimentada nem em terreno perigoso. Afaste crianças e outros animais e deixe sempre uma <strong>rota de fuga aberta</strong> para ele — animal encurralado morde para se defender.</span></span></button>
@@ -858,7 +876,7 @@ figcaption{font-size:1rem}
 
   <section class="ch">
     <div class="kicker">Anexo • Contenção</div>
-    <h2>🪢 Contendo sem machucar (e sem ser mordido)</h2><div class="pet-audio"><button type="button" onclick="petPlay(14)">▶ Ouvir este capítulo</button><audio id="petAudio14" controls preload="none" src="audio/cap14.mp3"></audio><button type="button" class="rate" onclick="petRate(14,this)">Velocidade: 1×</button></div>
+    <h2>🪢 Contendo sem machucar (e sem ser mordido)</h2>
     <ol class="steps">
       <li><strong>Cão calmo:</strong> passe uma guia ou corda larga como laço suave pelo pescoço, sem apertar, enquanto ele come. Se tiver coleira com plaquinha, fotografe e ligue para o número — pode ser um pet perdido, não abandonado.</li>
       <li><strong>Cão desconfiado:</strong> guia improvisada só depois que ele aceitar sua presença. Nunca arraste pelo pescoço nem puxe à força: sente, ofereça comida e deixe ele se acostumar à corda.</li>
@@ -896,7 +914,7 @@ figcaption{font-size:1rem}
 
   <section class="ch" id="anexo-destino">
     <div class="kicker">Anexo • Transporte e destino</div>
-    <h2>📍 Transportando e para onde levar</h2><div class="pet-audio"><button type="button" onclick="petPlay(15)">▶ Ouvir este capítulo</button><audio id="petAudio15" controls preload="none" src="audio/cap15.mp3"></audio><button type="button" class="rate" onclick="petRate(15,this)">Velocidade: 1×</button></div>
+    <h2>📍 Transportando e para onde levar</h2>
     <h3>Transporte seguro</h3>
     <ul>
       <li><strong>Gato e cão pequeno:</strong> caixa de transporte fechada, forrada com pano. Cubra a caixa com uma toalha leve para acalmar (sem bloquear a ventilação).</li>
@@ -957,7 +975,7 @@ figcaption{font-size:1rem}
   <div class="alert" id="unidades-inicio"><strong>Unidades de referência PET — estado do Rio de Janeiro.</strong> Emergência para cães e gatos, separada por regiões: hospitais públicos, universitários, centros de zoonoses e hospitais/clínicas 24h de referência.</div>
   <section class="ch">
     <div class="kicker">Antes de sair</div>
-    <h2>🏥 Ligue antes de sair</h2><div class="pet-audio"><button type="button" onclick="petPlay(16)">▶ Ouvir este capítulo</button><audio id="petAudio16" controls preload="none" src="audio/cap16.mp3"></audio><button type="button" class="rate" onclick="petRate(16,this)">Velocidade: 1×</button></div>
+    <h2>🏥 Ligue antes de sair</h2>
     <ol>
       <li><strong>Ligue antes</strong> e confirme se estão atendendo emergência/plantão naquele momento e se recebem o caso do seu pet. Horário e plantão mudam.</li>
       <li>Diga o que aconteceu, a espécie, o peso aproximado e há quanto tempo começou.</li>
@@ -1032,6 +1050,45 @@ figcaption{font-size:1rem}
       <li><strong>Onde ir no RJ:</strong> aba Emergência PET no RJ — unidades por região, com telefone e como chegar.</li>
     </ul>
     <p class="mut">Material educacional para tutores. Não substitui consulta, diagnóstico ou tratamento veterinário. Em emergência, procure atendimento imediatamente.</p>
+  </section>
+</div>
+<div class="panel" id="panel-audiobook" role="tabpanel">
+  <section class="ch" id="audiobook">
+    <div class="kicker">Audiobook</div>
+    <h2>🎧 Ouvir / Audiobook</h2>
+    <p>Todos os capítulos em áudio, na ordem do guia. Toque em “Ouvir este capítulo” e acompanhe; ao terminar, o próximo capítulo começa sozinho. Para agir numa emergência, use as abas Operacional e Educacional — o áudio é para estudar com calma.</p>
+    <h3>Capítulo 1 — 🚨 Primeiros passos, nesta ordem</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(1)">▶ Ouvir este capítulo</button><audio id="petAudio1" controls preload="none" src="audio/cap01.mp3"></audio><button type="button" class="rate" onclick="petRate(1,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 2 — O que está acontecendo?</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(2)">▶ Ouvir este capítulo</button><audio id="petAudio2" controls preload="none" src="audio/cap02.mp3"></audio><button type="button" class="rate" onclick="petRate(2,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 3 — 🫀 Metrônomo de RCP — 30 : 2</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(3)">▶ Ouvir este capítulo</button><audio id="petAudio3" controls preload="none" src="audio/cap03.mp3"></audio><button type="button" class="rate" onclick="petRate(3,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 4 — Os primeiros minutos salvam</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(4)">▶ Ouvir este capítulo</button><audio id="petAudio4" controls preload="none" src="audio/cap04.mp3"></audio><button type="button" class="rate" onclick="petRate(4,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 5 — O ABC da emergência</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(5)">▶ Ouvir este capítulo</button><audio id="petAudio5" controls preload="none" src="audio/cap05.mp3"></audio><button type="button" class="rate" onclick="petRate(5,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 6 — Engasgo: desobstruir sem empurrar</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(6)">▶ Ouvir este capítulo</button><audio id="petAudio6" controls preload="none" src="audio/cap06.mp3"></audio><button type="button" class="rate" onclick="petRate(6,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 7 — RCP: 30 compressões + 2 ventilações</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(7)">▶ Ouvir este capítulo</button><audio id="petAudio7" controls preload="none" src="audio/cap07.mp3"></audio><button type="button" class="rate" onclick="petRate(7,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 8 — Intoxicação: ligar antes de agir</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(8)">▶ Ouvir este capítulo</button><audio id="petAudio8" controls preload="none" src="audio/cap08.mp3"></audio><button type="button" class="rate" onclick="petRate(8,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 9 — Golpe de calor, queimadura e afogamento</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(9)">▶ Ouvir este capítulo</button><audio id="petAudio9" controls preload="none" src="audio/cap09.mp3"></audio><button type="button" class="rate" onclick="petRate(9,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 10 — Convulsão, fratura e atropelamento</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(10)">▶ Ouvir este capítulo</button><audio id="petAudio10" controls preload="none" src="audio/cap10.mp3"></audio><button type="button" class="rate" onclick="petRate(10,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 11 — Torção gástrica, obstrução urinária, picadas e alergia</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(11)">▶ Ouvir este capítulo</button><audio id="petAudio11" controls preload="none" src="audio/cap11.mp3"></audio><button type="button" class="rate" onclick="petRate(11,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 12 — 🧰 Kit de primeiros socorros do pet</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(12)">▶ Ouvir este capítulo</button><audio id="petAudio12" controls preload="none" src="audio/cap12.mp3"></audio><button type="button" class="rate" onclick="petRate(12,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 13 — 🐾 Encontrei um cão ou gato na rua. E agora?</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(13)">▶ Ouvir este capítulo</button><audio id="petAudio13" controls preload="none" src="audio/cap13.mp3"></audio><button type="button" class="rate" onclick="petRate(13,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 14 — 🪢 Contendo sem machucar (e sem ser mordido)</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(14)">▶ Ouvir este capítulo</button><audio id="petAudio14" controls preload="none" src="audio/cap14.mp3"></audio><button type="button" class="rate" onclick="petRate(14,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 15 — 📍 Transportando e para onde levar</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(15)">▶ Ouvir este capítulo</button><audio id="petAudio15" controls preload="none" src="audio/cap15.mp3"></audio><button type="button" class="rate" onclick="petRate(15,this)">Velocidade: 1×</button></div>
+    <h3>Capítulo 16 — 🏥 Ligue antes de sair</h3>
+    <div class="pet-audio"><button type="button" onclick="petPlay(16)">▶ Ouvir este capítulo</button><audio id="petAudio16" controls preload="none" src="audio/cap16.mp3"></audio><button type="button" class="rate" onclick="petRate(16,this)">Velocidade: 1×</button></div>
   </section>
 </div>
 </main>
@@ -1270,6 +1327,52 @@ document.querySelectorAll('img[data-petimg]').forEach(function(im){im.src=PET_IM
 function petPlay(n){var a=document.getElementById('petAudio'+n);document.querySelectorAll('audio').forEach(function(x){if(x!==a)x.pause();});if(a.paused)a.play();else a.pause();}
 function petRate(n,btn){var a=document.getElementById('petAudio'+n);var r=[0.75,1,1.25,1.5];var i=r.indexOf(a.playbackRate);a.playbackRate=r[(i+1)%r.length];btn.textContent='Velocidade: '+a.playbackRate.toString().replace('.',',')+'×';}
 document.querySelectorAll('audio[id^="petAudio"]').forEach(function(a){a.addEventListener('ended',function(){var n=+a.id.replace('petAudio','');var nx=document.getElementById('petAudio'+(n+1));if(nx){nx.scrollIntoView({behavior:'smooth',block:'center'});nx.play();}});});
+</script>
+
+<script>
+/* Auditoria 22/12/2026: busca funcional no guia (sem acento, navega entre abas) */
+(function(){
+  "use strict";
+  var input=document.getElementById('guiaBusca');
+  var box=document.getElementById('guiaBuscaResultados');
+  if(!input||!box)return;
+  function norm(s){return (s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'');}
+  var itens=[];
+  document.querySelectorAll('.panel h2, .panel h3').forEach(function(h,i){
+    var alvo=h.closest('section, .decide, .card')||h;
+    if(!alvo.id)alvo.id='busca-alvo-'+i;
+    var painel=h.closest('.panel');
+    itens.push({titulo:h.textContent.trim(),alvo:alvo,aba:painel?painel.id.replace('panel-',''):'op',
+      texto:norm(h.textContent+' '+alvo.textContent)});
+  });
+  input.addEventListener('input',function(){
+    var q=norm(input.value.trim());
+    box.innerHTML='';
+    if(q.length<2)return;
+    var termos=q.split(/\s+/);
+    var achados=itens.filter(function(it){
+      return termos.every(function(t){return it.texto.indexOf(t)!==-1;});
+    }).slice(0,12);
+    if(!achados.length){
+      var v=document.createElement('div');v.className='vazio';
+      v.textContent='Nada encontrado para “'+input.value.trim()+'”. Tente outra palavra, ex.: engasgo, calor, kit.';
+      box.appendChild(v);return;
+    }
+    achados.forEach(function(it){
+      var b=document.createElement('button');b.type='button';b.textContent=it.titulo;
+      b.addEventListener('click',function(){
+        var tab=document.querySelector('.tab[data-tab="'+it.aba+'"]');
+        if(tab)tab.click();
+        setTimeout(function(){
+          it.alvo.scrollIntoView({behavior:'smooth',block:'start'});
+          it.alvo.classList.add('busca-destaque');
+          setTimeout(function(){it.alvo.classList.remove('busca-destaque');},2600);
+        },80);
+      });
+      box.appendChild(b);
+    });
+  });
+})();
 </script>
 </body>
 </html>
